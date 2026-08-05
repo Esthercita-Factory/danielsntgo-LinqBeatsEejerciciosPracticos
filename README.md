@@ -77,12 +77,13 @@ devuelve el valor y no el objeto, que `First` lanza excepción donde `FirstOrDef
 LinqBeats/
 ├── LinqBeats.slnx
 ├── README.md
-└── LinqBeats/
-    ├── Models/
-    │   └── Cancion.cs               → la entidad
-    ├── Repositories/
-    │   └── CancionRepository.cs     → el catálogo de 25 canciones
-    └── Program.cs                   → LA HOJA DE EJERCICIOS
+├── LinqBeats/
+│   ├── Models/
+│   │   └── Cancion.cs               → la entidad
+│   ├── Repositories/
+│   │   └── CancionRepository.cs     → el catálogo de 25 canciones
+│   └── Program.cs                   → LA HOJA DE EJERCICIOS
+└── LinqBeats.Tests/                 → verifica la integridad del catálogo
 ```
 
 Separar el modelo y el repositorio en carpetas no busca demostrar una arquitectura: busca que
