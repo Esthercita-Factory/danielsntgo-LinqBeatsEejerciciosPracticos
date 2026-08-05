@@ -135,39 +135,3 @@ ejercicio dé un resultado trivial, e incluyen casos incómodos a propósito:
 ```bash
 dotnet run --project LinqBeats
 ```
-
----
-
-## Nota para el instructor
-
-El estudiante verifica su trabajo comparando la salida de la terminal con la línea `ESPERADO:`
-de cada enunciado. Esas líneas son, por lo tanto, la única fuente de verdad de la práctica: si
-alguna queda desactualizada, el estudiante persigue un resultado imposible sin saberlo.
-
-De eso se encarga `LinqBeats.Tests`. **No evalúa el código del estudiante** — con
-*top-level statements* no habría forma de invocarlo, y tampoco es su propósito. Lo que hace es
-verificar que el catálogo siga cumpliendo las condiciones que los enunciados dan por sentadas:
-
-```bash
-dotnet test
-```
-
-`CatalogoTests.cs` cubre la integridad del catálogo (cantidad de canciones, `Id` únicos,
-`Etiquetas` nunca `null`) y los seis casos incómodos, cada uno con un comentario que indica
-qué ejercicio sostiene.
-
-**Al modificar el catálogo, ejecuta `dotnet test` antes de entregar la práctica.** Cambiar una
-sola canción puede invalidar enunciados que ni la mencionan: alterar una calificación mueve el
-promedio del ejercicio 12 y el reporte del 30. Los valores de este README y de `Program.cs`
-fueron verificados ejecutándolos, no calculados a mano.
-
-### Por qué los tests no traen las soluciones
-
-Es tentador escribir un test por ejercicio con su resultado exacto. El problema es que, para
-verificar el resultado, el test tiene que **contener la consulta resuelta** — y el proyecto de
-pruebas viaja en el mismo repositorio que recibe el estudiante.
-
-Por eso `CatalogoTests` verifica propiedades de los *datos*, no respuestas de los *ejercicios*.
-Al agregar tests conviene mantener esa distinción: comprobar que existe una canción con
-calificación 3.0 es describir el catálogo; escribir `canciones.All(c => c.Calificacion >= 3)`
-es resolver el ejercicio 09.
