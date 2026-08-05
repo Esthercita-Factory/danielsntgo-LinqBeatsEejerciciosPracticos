@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="LinqBeats.Tests/LinqBeats.Tests.csproj" />
+  <Project Path="LinqBeats/LinqBeats.csproj" />
+</Solution>
