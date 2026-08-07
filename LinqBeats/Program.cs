@@ -1,3 +1,4 @@
+using LinqBeats.Models;
 using LinqBeats.Repositories;
 
 var repositorio = new CancionRepository();
@@ -41,16 +42,28 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: Where recibe una condición y devuelve solo los elementos que la cumplen.
 // ESPERADO: 5 canciones.
 
-
-
-
+// var resultado = canciones.Where(c => c.Genero == "Rock");
+//
+// foreach ( var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo);
+// }
+//     
+    
+    
 // EJERCICIO 02 · Distinct
 // Muestra la lista de géneros del catálogo, sin repetir ninguno.
 // Pista: primero necesitas quedarte solo con el género de cada canción.
 // ESPERADO: 7 géneros.
 
+// var resultado = canciones.DistinctBy(c => c.Genero);
+//
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Genero);
+// }
 
-
+ 
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  PROYECCIÓN
@@ -61,7 +74,12 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: Select transforma cada elemento en algo distinto. Aquí, en un string.
 // ESPERADO: 25 líneas.
 
-
+// var resultado = canciones.Select(c => new { c.Titulo, c.Artista });
+//
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine($"{i.Titulo} - {i.Artista}");
+// }
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -72,7 +90,11 @@ var canciones = repositorio.ObtenerTodas();
 // Muestra el catálogo completo ordenado alfabéticamente por título.
 // ESPERADO: la primera es "Acordeón Herido".
 
-
+// var resultado = canciones.OrderBy(c => c.Titulo);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo);
+// }
 
 
 // EJERCICIO 05 · OrderByDescending
@@ -80,6 +102,11 @@ var canciones = repositorio.ObtenerTodas();
 // Imprime el título junto al número de reproducciones.
 // ESPERADO: la primera es "Bloque Caliente" con 8.900.000.
 
+// var resultado = canciones.OrderByDescending(c => c.Reproducciones);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Reproducciones);
+// }
 
 
 
@@ -92,8 +119,8 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: la fecha está en FechaLanzamiento, y puedes comparar con .Year
 // ESPERADO: "Timbal de Medianoche".
 
-
-
+// var resultado = canciones.First(c => c.FechaLanzamiento.Year < 2000 );
+// Console.WriteLine(resultado.Titulo);
 
 // EJERCICIO 07 · FirstOrDefault
 // Busca la primera canción del género "Tango" y muestra su título.
@@ -103,7 +130,8 @@ var canciones = repositorio.ObtenerTodas();
 // RETO: cambia FirstOrDefault por First y ejecuta. ¿Qué pasa?
 //       Esa diferencia es la razón por la que casi siempre se usa la versión OrDefault.
 
-
+// var resultado = canciones.FirstOrDefault(c => c.Genero == "Tango" );
+// Console.WriteLine(resultado.Genero);
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -116,8 +144,8 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: Any devuelve un bool, no una colección.
 // ESPERADO: true (hay 5).
 
-
-
+// var resultado = canciones.Any(C => C.EsExplicita == true);
+// Console.WriteLine(resultado);
 
 // EJERCICIO 09 · All
 // Averigua si todas las canciones tienen una calificación mayor o igual a 3.
@@ -128,8 +156,8 @@ var canciones = repositorio.ObtenerTodas();
 //       Hay una canción con calificación exactamente 3.0. Ese detalle, que parece
 //       mínimo, es una de las fuentes de error más comunes al filtrar.
 
-
-
+// var resultado = canciones.All(c => c.Calificacion >= 3);
+// Console.WriteLine(resultado);
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  AGREGACIÓN
@@ -140,7 +168,8 @@ var canciones = repositorio.ObtenerTodas();
 // ESPERADO: 5.
 
 
-
+// var rezultado = canciones.Count(c => c.Genero == "Pop");
+// Console.WriteLine(rezultado);
 
 // EJERCICIO 11 · Sum
 // Calcula la duración total del catálogo en segundos y muéstrala.
@@ -149,15 +178,16 @@ var canciones = repositorio.ObtenerTodas();
 // RETO: conviértela a horas, minutos y segundos con TimeSpan.FromSeconds(...)
 //       ESPERADO: 2 horas, 11 minutos y 8 segundos.
 
-
-
+// var resultado = canciones.Sum(c => c.DuracionSegundos );
+// TimeSpan tiempo = TimeSpan.FromSeconds(resultado);
+// Console.WriteLine($"{tiempo.Hours} horas, {tiempo.Minutes} minutos y  {tiempo.Seconds} segundos");
 
 // EJERCICIO 12 · Average
 // Calcula y muestra la calificación promedio de todo el catálogo.
 // ESPERADO: 4,27 aproximadamente.
 
-
-
+// var resultado = canciones.Average(c => c.Calificacion);
+// Console.WriteLine(resultado);
 
 // EJERCICIO 13 · Min
 // Muestra la duración de la canción más corta del catálogo.
@@ -168,15 +198,18 @@ var canciones = repositorio.ObtenerTodas();
 //       Para obtener el objeto necesitas ordenar y tomar el primero.
 //       ESPERADO: "Interludio en Gris".
 
+// var resultado = canciones.Min(c => c.DuracionSegundos);
+// Console.WriteLine(resultado);
 
-
+// var resultado = canciones.OrderBy(c => c.DuracionSegundos).First();
+// Console.WriteLine(resultado.Titulo);
 
 // EJERCICIO 14 · Max
 // Muestra el número de reproducciones más alto del catálogo.
 // ESPERADO: 8.900.000.
 
-
-
+// var resultado = canciones.Max(c => c.Reproducciones);
+// Console.WriteLine(resultado);
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  PARTICIONADO
@@ -188,7 +221,11 @@ var canciones = repositorio.ObtenerTodas();
 // ESPERADO: Bloque Caliente, Luces de Neón, Ritmo de Esquina,
 //           Carta sin Sello, Papel Mojado.
 
-
+// var resultado = canciones.OrderByDescending(c => c.Reproducciones).Take(5);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo);
+// }
 
 
 // EJERCICIO 16 · Skip
@@ -200,8 +237,18 @@ var canciones = repositorio.ObtenerTodas();
 //       ESPERADO: Circuito Cerrado, Sin Batería, Estática,
 //                 Timbal de Medianoche, Clave de Sol y Sal.
 
+// var resultado = canciones.Skip(5);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo);
+// }
 
-
+// var resultado = canciones.OrderBy(C => C.Reproducciones).Skip(15).Take(5);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo);
+//
+// }
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  MATERIALIZACIÓN
@@ -229,10 +276,14 @@ var canciones = repositorio.ObtenerTodas();
 //    Acabas de ver la diferencia entre ejecución diferida e inmediata:
 //    sin ToList, la consulta es una receta que se ejecuta cada vez que la
 //    recorres. Con ToList, es un resultado ya cocinado.
-
-
-
-
+// var resultado = canciones.Where(c => c.Reproducciones > 1000000).ToList();
+// canciones.Add(new Cancion("Prueba", "Artista X", "Rock",
+//         duracionSegundos: 200, reproducciones: 9_000_000, calificacion: 5.0,
+//         fechaLanzamiento: DateTime.Now, esExplicita: false));
+// foreach (var i in resultado)
+// {
+//         Console.WriteLine(i.Titulo);
+// }
 // ╔═══════════════════════════════════════════════════════════════════════════╗
 // ║  PARTE 2 · REFUERZO                                                       ║
 // ║  Los mismos métodos, exigidos de verdad.                                  ║
@@ -244,6 +295,12 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: dentro del Where puedes unir condiciones con &&
 // ESPERADO: 2 canciones.
 
+// var resultado = canciones.Where(c => c.Genero == "Rock" && c.DuracionSegundos > 300);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo); 
+// }
+
 
 
 
@@ -252,6 +309,7 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: para "o" se usa ||
 // ESPERADO: 11 canciones.
 
+ 
 
 
 
