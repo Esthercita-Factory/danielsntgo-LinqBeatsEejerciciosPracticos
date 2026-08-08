@@ -309,7 +309,12 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: para "o" se usa ||
 // ESPERADO: 11 canciones.
 
- 
+  
+// var resultado = canciones.Where(c => c.Genero == "Rock" && c.Genero == "Salsa");
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo); 
+// }
 
 
 
@@ -318,16 +323,22 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: el operador ! niega una condición. Para un bool no necesitas escribir == false.
 // ESPERADO: 7 canciones.
 
-
-
+// var resultado = canciones.Where(c => c.EsExplicita! && c.Calificacion > 4.5);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo); 
+// }
 
 // EJERCICIO 21 · Where sobre una lista interna
 // Muestra las canciones que tengan la etiqueta "baile".
 // Pista: Etiquetas es una List<string>, y las listas tienen el método Contains.
 // ESPERADO: 7 canciones.
 
-
-
+// var genero = canciones.Where(c => c.Etiquetas.Contains("baile"));
+// foreach (var i in genero)
+// {
+//     Console.WriteLine($"{i.Titulo}-{string.Join(", ", i.Etiquetas)}");
+// }
 
 // EJERCICIO 22 · Select a un objeto nuevo
 // Muestra el título y los minutos de cada canción, pero sin construir el string
@@ -335,7 +346,12 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: se llama tipo anónimo y se escribe así:  new { c.Titulo, Minutos = ... }
 // ESPERADO: 25 líneas. Fíjate cómo se imprime un tipo anónimo.
 
-
+// var resultado = canciones.Select(c => new { c.Titulo, minutos = TimeSpan.FromMinutes(c.DuracionSegundos) });
+//
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine($"{i.Titulo} - {i.minutos}");
+// }
 
 
 // EJERCICIO 23 · Select con transformación
@@ -343,6 +359,12 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: TimeSpan.FromSeconds(...) y el formato "m\\:ss"
 // ESPERADO: por ejemplo, "Interludio en Gris — 0:45".
 
+// var resultado = canciones.Select(c => new { c.Titulo, minutos = TimeSpan.FromSeconds(c.DuracionSegundos) });
+//
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine($"{i.Titulo} - {i.minutos:mm\\:ss}");
+// }
 
 
 
@@ -350,9 +372,11 @@ var canciones = repositorio.ObtenerTodas();
 // Muestra cuántos artistas distintos hay en el catálogo.
 // ESPERADO: 10.
 
-
-
-
+// var resultado = canciones.Select(c => c.Artista).Distinct();
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i);
+// }
 // EJERCICIO 25 · Distinct revelador
 // Cuenta cuántos títulos distintos hay y compáralo con el total de canciones.
 // ESPERADO: 24 títulos distintos, pero 25 canciones.
@@ -361,9 +385,14 @@ var canciones = repositorio.ObtenerTodas();
 //       No es un error del catálogo: son dos canciones diferentes, de artistas
 //       y géneros distintos, que se llaman igual.
 
+// var resultado = canciones.Select(c => c.Titulo).Distinct().Count();
+// Console.WriteLine($"{resultado} titulos distintos, pero {canciones.Count} canciones");
 
-
-
+// var resultado = canciones.GroupBy(c => c.Titulo).Where(g => g.Count() > 1).SelectMany(g => g);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine($"{i.Titulo}-{i.Artista }");
+// }
 // EJERCICIO 26 · OrderByDescending con empate
 // Ordena las canciones por reproducciones de mayor a menor y muestra
 // únicamente las que tengan exactamente 1.050.000 reproducciones.
@@ -373,8 +402,11 @@ var canciones = repositorio.ObtenerTodas();
 //       empatan, el criterio no alcanza para decidir. Investiga el método
 //       ThenBy y úsalo para desempatar por título.
 
-
-
+// var resultado = canciones.OrderByDescending(c => c.Reproducciones == 1_050_000).ThenBy(c => c.Titulo);
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo);
+// }
 
 // EJERCICIO 27 · Any y All sobre listas internas
 // Responde estas dos preguntas e imprime ambas:
@@ -384,8 +416,10 @@ var canciones = repositorio.ObtenerTodas();
 //
 // Fíjate en que las dos preguntas son la misma vista desde lados opuestos.
 
-
-
+// var resultado = canciones.Any(c => !c.Etiquetas.Any());
+// var resultadoDos = canciones.All(c => c.Etiquetas.Any());
+// Console.WriteLine(resultado);
+// Console.WriteLine(resultadoDos);
 
 // ╔═══════════════════════════════════════════════════════════════════════════╗
 // ║  PARTE 3 · INTEGRADORES                                                   ║
@@ -400,8 +434,11 @@ var canciones = repositorio.ObtenerTodas();
 // ESPERADO: Timbal de Medianoche (4,9), Descarga en La Menor (4,9),
 //           Suite del Río Grande (4,7).
 
-
-
+// var resultado = canciones.Where(c => c.Genero == "Salsa").OrderByDescending(c => c.Calificacion).Take(3);
+// foreach (var i in resultado)
+// {
+//    Console.WriteLine($"{i.Titulo}-{i.Calificacion}"); 
+// }
 
 // EJERCICIO 29 · Paginación
 // Imagina que muestras el catálogo en páginas de 5 canciones, ordenado
@@ -409,9 +446,13 @@ var canciones = repositorio.ObtenerTodas();
 // Pista: la fórmula es Skip(tamañoPagina * (numeroPagina - 1)).Take(tamañoPagina)
 // ESPERADO: 5 canciones, empezando por "Estreno Silencioso"
 //           y terminando en "Madrugada Larga".
-
-
-
+// int tamañoPagina = 5;
+// int numeroPagina = 3;
+// var resultado = canciones.OrderBy(c => c.Titulo).Skip(tamañoPagina * (numeroPagina - 1)).Take(tamañoPagina).ToList();
+// foreach (var i in resultado)
+// {
+//     Console.WriteLine(i.Titulo);
+// }
 
 // EJERCICIO 30 · Reporte final
 // Construye un resumen del catálogo que muestre, en una sola ejecución:
@@ -425,3 +466,13 @@ var canciones = repositorio.ObtenerTodas();
 //
 // Vas a necesitar casi todos los métodos que practicaste.
 // ESPERADO: 25 · 7 · 2h 11m · 4,27 · Bloque Caliente · Interludio en Gris · 5
+
+// var totalCanciones = canciones.Count();
+// var totalGeneros = canciones.DistinctBy(c => c.Genero).Count();
+// var duracionTotal = canciones.Sum(c=> c.DuracionSegundos);
+// var calificacionPromedio  = canciones.Average(c=> c.Calificacion);
+// var cancionMasReproducida = canciones.MaxBy(c => c.Reproducciones)?.Titulo;
+// var cancionMasCorta = canciones.MinBy(c=> c.DuracionSegundos)?.Titulo;
+// var cuantasExplicitas = canciones.Count(c=> c.EsExplicita);
+// TimeSpan tiempo = TimeSpan.FromSeconds(duracionTotal);
+// Console.WriteLine($"{totalCanciones},{totalGeneros},{tiempo},{calificacionPromedio},{cancionMasReproducida},{cancionMasCorta}, {cuantasExplicitas}");
